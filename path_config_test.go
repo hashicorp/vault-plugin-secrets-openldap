@@ -309,6 +309,16 @@ func TestConfig_Create(t *testing.T) {
 			createExpectErr:  true,
 			expectedReadResp: nil,
 		},
+		"unsupported schema": {
+			createData: fieldData(map[string]interface{}{
+				"binddn":   "tester",
+				"bindpass": "pa$$w0rd",
+				"url":      "ldap://138.91.247.105",
+				"schema":   "foo",
+			}),
+			createExpectErr:  true,
+			expectedReadResp: nil,
+		},
 		"empty credential_type": {
 			createData: fieldData(map[string]interface{}{
 				"binddn":          "tester",
@@ -763,6 +773,7 @@ func ldapResponseData(vals ...interface{}) map[string]interface{} {
 		"rotation_period":                  float64(0),
 		"rotation_schedule":                "",
 		"rotation_window":                  float64(0),
+		"rotation_policy":                  "",
 		"disable_automated_rotation":       false,
 		"enable_samaccountname_login":      false,
 		"credential_type":                  "password",
